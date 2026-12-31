@@ -1,0 +1,162 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Channel triplets (R G B) so Tailwind alpha modifiers work. */
+  --brand-primary: 47 93 140;
+  --brand-deep: 27 58 92;
+  --brand-gold: 201 162 39;
+  --brand-bg: 243 246 250;
+  --brand-ink: 20 33 47;
+  --brand-secondary: 255 255 255;
+}
+
+html {
+  scroll-behavior: smooth;
+  /* Never allow sideways scrolling: a stray few-px overflow (e.g. a fixed widget's
+     animated pulse ring extending past the right edge) otherwise lets the whole page
+     be swiped left on mobile, revealing an empty gap. `clip` stops the scroll without
+     creating a scroll container, so position:sticky keeps working; `hidden` is the
+     fallback for browsers without clip. Vertical scroll is unaffected. */
+  overflow-x: hidden;
+  overflow-x: clip;
+}
+
+body {
+  background: rgb(var(--brand-bg));
+  color: rgb(var(--brand-ink));
+  font-family: var(--font-sans), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  max-width: 100%;
+  overflow-x: hidden;
+  overflow-x: clip;
+}
+
+@layer components {
+  /* Cohesive button system (each variant is self-contained) */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-7 py-3 text-sm font-semibold text-white shadow-soft transition-all duration-200 bg-brand-primary hover:-translate-y-0.5 hover:bg-brand-deep hover:shadow-card;
+  }
+  .btn-gold {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-7 py-3 text-sm font-semibold text-brand-ink shadow-gold transition-all duration-200 bg-brand-gold hover:-translate-y-0.5;
+  }
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-white/70 px-7 py-3 text-sm font-semibold text-white transition-all duration-200 hover:bg-white hover:text-brand-primary;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-brand-primary/25 px-6 py-2.5 text-sm font-semibold text-brand-primary transition-all duration-200 hover:border-brand-primary hover:bg-brand-primary hover:text-white;
+  }
+
+  /* Small uppercase gold eyebrow label. Brand gold is only 2.2:1 on the light background, so
+     the text uses a deeper gold (4.8:1, WCAG AA); dark sections keep the bright brand gold. */
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider2;
+    color: #86680e;
+  }
+  .bg-brand-deep .eyebrow,
+  .bg-brand-ink .eyebrow {
+    @apply text-brand-gold;
+  }
+  .eyebrow::before {
+    content: '';
+    @apply h-px w-6 bg-brand-gold;
+  }
+}
+
+/* Rich-text (article) content rendered from sanitized Tiptap HTML */
+.prose-article {
+  font-size: 1.075rem;
+  color: #2C3A4A;
+}
+.prose-article h2 {
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: 1.75rem;
+  font-weight: 600;
+  margin: 2rem 0 0.8rem;
+  color: rgb(var(--brand-ink));
+}
+.prose-article h3 {
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: 1.35rem;
+  font-weight: 600;
+  margin: 1.5rem 0 0.6rem;
+  color: rgb(var(--brand-ink));
+}
+.prose-article p {
+  margin: 0 0 1.15rem;
+  line-height: 1.85;
+}
+.prose-article a {
+  color: rgb(var(--brand-primary));
+  text-decoration: underline;
+  text-decoration-color: rgb(var(--brand-gold));
+  text-underline-offset: 3px;
+}
+.prose-article ul,
+.prose-article ol {
+  margin: 0 0 1.15rem 1.4rem;
+  line-height: 1.85;
+}
+.prose-article ul { list-style: disc; }
+.prose-article ol { list-style: decimal; }
+.prose-article li::marker { color: rgb(var(--brand-gold)); }
+.prose-article img {
+  border-radius: 0;
+  margin: 1.75rem 0;
+  max-width: 100%;
+  height: auto;
+  box-shadow: 0 18px 40px -20px rgba(20, 33, 47, 0.3);
+}
+.prose-article figure {
+  max-width: 600px;
+  margin: 1.9rem auto;
+}
+.prose-article figure img {
+  margin: 0;
+  display: block;
+  width: 100%;
+}
+.prose-article figcaption {
+  margin-top: 0.6rem;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: #5A6878;
+  text-align: center;
+}
+/* Colour-reference swatch rows inside articles (inline-styled chips). */
+.prose-article .palette {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  margin: 0 0 1.4rem;
+}
+.prose-article .swatch {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  color: #4A5868;
+}
+.prose-article .swatch span {
+  width: 22px;
+  height: 22px;
+  border-radius: 4px;
+  box-shadow: inset 0 0 0 1px rgba(20, 33, 47, 0.12);
+}
+.prose-article blockquote {
+  border-left: 3px solid rgb(var(--brand-gold));
+  padding: 0.25rem 0 0.25rem 1.25rem;
+  margin: 1.75rem 0;
+  color: #4A5868;
+  font-style: italic;
+  font-size: 1.15rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-up,
+  .animate-kenburns {
+    animation: none !important;
+  }
+}
