@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import { getSiteSettings } from '@/lib/api';
 import JsonLd from '@/components/JsonLd';
 import { DEFAULT_OG_IMAGE, breadcrumbJsonLd } from '@/lib/seo';
@@ -156,13 +155,6 @@ export default async function ReturnPolicyPage() {
               receipt. Once approved, you may choose an exchange, store credit, or a refund to your
               original payment method. Approved refunds are processed within{' '}
               <strong className="font-semibold text-brand-ink">5 to 7 business days</strong>.
-            </p>
-            <p className="mt-3 text-sm text-brand-muted">
-              Tip: Not sure how many panels or sheets your project needs? Try our{' '}
-              <Link href="/calculator" className="font-medium text-brand-primary underline hover:text-brand-deep">
-                Wall Panel Calculator
-              </Link>{' '}
-              before ordering to avoid excess quantities.
             </p>
           </div>
         </div>

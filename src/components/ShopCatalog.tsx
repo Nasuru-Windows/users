@@ -3,7 +3,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { useMemo, useState } from 'react';
-import { ArrowRight, Calculator, Check, Layers, MessageCircle, Search, SlidersHorizontal } from 'lucide-react';
+import { ArrowRight, Check, Layers, MessageCircle, Search, SlidersHorizontal } from 'lucide-react';
 import { describeProduct, type Product } from '@/lib/products';
 
 type ProductGroup = 'wall-panels' | 'sheets-boards' | 'rolls';
@@ -125,7 +125,6 @@ function ProductCard({ product, whatsapp }: { product: Product; whatsapp?: strin
     product.origin ? { label: 'Origin', value: product.origin } : null,
     product.thicknessMm != null ? { label: 'Thickness', value: `${product.thicknessMm} mm` } : null,
   ].filter((specification): specification is { label: string; value: string } => specification !== null);
-  const calculatorHref = `/calculator?p=${encodeURIComponent(product.id)}`;
 
   return (
     <article
@@ -193,20 +192,12 @@ function ProductCard({ product, whatsapp }: { product: Product; whatsapp?: strin
             View product details <ArrowRight size={15} aria-hidden="true" />
           </Link>
 
-          <div className="mt-5 grid gap-2 sm:grid-cols-2">
-            <Link
-              href={calculatorHref}
-              aria-label={`Calculate quantity for ${product.name}`}
-              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-brand-ink px-3 py-3 text-sm font-bold text-white transition-colors hover:bg-brand-primary focus:outline-none focus:ring-2 focus:ring-brand-primary focus:ring-offset-2"
-            >
-              <Calculator size={17} aria-hidden="true" />
-              Calculate quantity
-            </Link>
+          <div className="mt-5">
             <a
               href={orderHref}
               target={digits ? '_blank' : undefined}
               rel={digits ? 'noopener noreferrer' : undefined}
-              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-[#20c765] px-3 py-3 text-sm font-bold text-white transition-colors hover:bg-[#16ad55] focus:outline-none focus:ring-2 focus:ring-[#20c765] focus:ring-offset-2"
+              className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-lg bg-[#20c765] px-3 py-3 text-sm font-bold text-white transition-colors hover:bg-[#16ad55] focus:outline-none focus:ring-2 focus:ring-[#20c765] focus:ring-offset-2"
             >
               <MessageCircle size={17} aria-hidden="true" />
               {digits ? 'Chat to order' : 'Request details'}
@@ -370,15 +361,6 @@ export default function ShopCatalog({ products, whatsapp }: { products: Product[
             </div>
           )}
 
-          <div className="mt-10 flex flex-col items-start justify-between gap-4 rounded-2xl bg-white p-6 shadow-soft sm:flex-row sm:items-center sm:p-8">
-            <div>
-              <p className="font-serif text-xl font-semibold text-brand-ink">Planning a full wall?</p>
-              <p className="mt-1 text-sm text-brand-muted">Estimate quantities before you order, using the exact product sizes.</p>
-            </div>
-            <Link href="/calculator" className="btn-primary shrink-0">
-              Open the calculator <ArrowRight size={16} aria-hidden="true" />
-            </Link>
-          </div>
         </div>
       </section>
     </>

@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { ArrowLeft, ArrowRight, Calculator, MessageCircle } from 'lucide-react';
+import { ArrowLeft, ArrowRight, MessageCircle } from 'lucide-react';
 import JsonLd from '@/components/JsonLd';
 import ProductGallery from '@/components/ProductGallery';
 import ProductVideos from '@/components/ProductVideos';
@@ -155,12 +155,6 @@ export default async function ProductPage({ params }: ProductPageProps) {
                   <MessageCircle size={17} aria-hidden="true" />
                   {digits ? 'Chat to order' : 'Request details'}
                 </a>
-                <Link
-                  href={`/calculator?p=${encodeURIComponent(product.id)}`}
-                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-brand-ink px-4 py-3 text-sm font-bold text-white transition-colors hover:bg-brand-primary"
-                >
-                  <Calculator size={17} aria-hidden="true" /> Calculate quantity
-                </Link>
               </div>
               {product.guide && (
                 <Link href={product.guide} className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-brand-primary hover:underline">
