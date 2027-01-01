@@ -10,7 +10,11 @@ import type {
 } from './types';
 import { PRODUCTS, type Product } from './products';
 
-const BASE = process.env.NEXT_PUBLIC_BACKEND_URL || 'http://localhost:4000';
+// Production falls back to the live API so a missing Vercel env var can't silently empty the
+// site (every fetch below degrades to fallback content on failure, which hides the problem).
+const DEFAULT_BACKEND_URL =
+  process.env.NODE_ENV === 'production' ? 'https://windows-api.nasuru.com' : 'http://localhost:4000';
+const BASE = (process.env.NEXT_PUBLIC_BACKEND_URL || DEFAULT_BACKEND_URL).replace(/\/+$/, '');
 
 // Revalidate public content every 60s (ISR). Admin edits show up within a minute.
 const REVALIDATE = 60;
