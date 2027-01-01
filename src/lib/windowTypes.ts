@@ -17,8 +17,9 @@ export interface WindowType {
 
 export const WINDOW_TYPES: WindowType[] = [
   { id: 'casement', name: 'Casement (aluminium)', ratePerSqm: 45000 },
+  { id: 'casement-burglary', name: 'Casement with burglary proof', ratePerSqm: 62000 },
   { id: 'sliding', name: 'Sliding (aluminium)', ratePerSqm: 48000 },
-  { id: 'awning', name: 'Awning / projected', ratePerSqm: 50000 },
+  { id: 'awning', name: 'Projected / awning (aluminium)', ratePerSqm: 50000 },
   { id: 'fixed', name: 'Fixed / picture window', ratePerSqm: 35000 },
   { id: 'louvre', name: 'Louvre', ratePerSqm: 30000 },
   { id: 'security', name: 'Security / burglary-proof', ratePerSqm: 70000 },

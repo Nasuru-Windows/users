@@ -37,7 +37,7 @@ export default function Carousel({ images }: { images: CarouselImage[] }) {
             Craftsmanship You Can Trust
           </h2>
           <p className="mx-auto mt-3 max-w-xl text-brand-muted">
-            Curtains, wallpapers, wall panels, flooring and decor, supplied for homes and commercial windows.
+            Aluminium windows, glass doors, shop fronts and curtain walls we have fabricated and installed.
           </p>
         </div>
 
@@ -50,7 +50,7 @@ export default function Carousel({ images }: { images: CarouselImage[] }) {
               <div key={img.id} className="relative h-[360px] min-w-full sm:h-[480px]">
                 <Image
                   src={img.image_url}
-                  alt={img.alt || 'Nasuru Windows interior decor supplies'}
+                  alt={img.alt || 'Aluminium windows and glass installed by Nasuru Windows Technologies'}
                   fill
                   sizes="100vw"
                   className="object-cover"

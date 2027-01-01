@@ -1,35 +1,44 @@
-// Interior decor FAQs, used for both the on-page accordion and FAQPage structured data.
+// Window, door and glass FAQs, used for both the on-page accordion and FAQPage structured data.
+// Prices match the published 2026 price guides; keep them in step when the guides change.
 export const FAQS: { q: string; a: string }[] = [
   {
-    q: 'What interior deco products does Nasuru Windows supply?',
-    a: 'We supply curtains and blinds, upholstery fabrics, wallpapers, WPC, PVC, fluted and acoustic wall panels, SPC and vinyl flooring, flexible stone and ceramic cladding, outdoor decking and fence panels, lighting and decor accessories for homes, offices, hotels and showrooms.',
+    q: 'What windows and doors does Nasuru Windows Technologies make?',
+    a: 'We fabricate and install aluminium casement windows (with or without burglary proof and mosquito nets), aluminium sliding windows, projected (awning) windows, fixed picture windows, double-glazed windows, aluminium and frameless glass doors, sliding patio doors, shop fronts, office glass partitions, curtain wall and spider glass facades for homes, offices, shops, churches, schools and hotels.',
   },
   {
-    q: 'How much do wallpapers and wall panels cost?',
-    a: 'Prices depend on the material, size and quantity. As a guide, our fluted WPC wall panels start from ₦5,500 per piece, PU stone panels from ₦25,000, UV marble sheets from ₦30,000 per 8ft x 4ft sheet, acrylic marble boards from ₦65,000 and marble sticker rolls from ₦3,000. Share your wall size and style and we will give you a free, no-obligation quote for the full job.',
+    q: 'How much do aluminium windows cost in Nigeria?',
+    a: 'As a 2026 guide, an aluminium casement window of 1200mm x 1200mm costs about ₦70,000 to ₦120,000, a 1500mm x 1200mm aluminium sliding window about ₦90,000 to ₦150,000, and a projected window about ₦65,000 to ₦130,000. Built-in burglary proof adds roughly ₦20,000 to ₦45,000 per window. The final price depends on size, aluminium profile, glass type and finish, so send us your sizes for an exact quote.',
   },
   {
-    q: 'Do you install wall panels and marble sheets?',
-    a: 'Yes. We supply and install, so our team can measure your wall, fix the panels or sheets with the right adhesive and trims, and seal the joints for a clean finish. Ask for installation when you request your quote.',
+    q: 'Which is better, casement or sliding windows?',
+    a: 'Casement windows seal more tightly against dust, rain and noise and open fully for breeze, so they suit bedrooms and living rooms. Sliding windows save space because they never swing open, so they suit kitchens, corridors, shops and walkways. Many homes use both.',
   },
   {
-    q: 'Do you offer bulk and trade pricing for designers and contractors?',
-    a: 'Yes. Interior designers, contractors and property developers get trade pricing on bulk and project orders. Contact us with your requirements for a tailored quote.',
+    q: 'Can you add burglary proof and mosquito nets to my windows?',
+    a: 'Yes. We build burglary bars into the aluminium frame of casement windows, add net tracks to sliding windows, and fit fixed, sliding or roll-up mosquito nets. Stainless steel security mesh gives insect and burglary protection in one screen.',
   },
   {
-    q: 'Can you help me choose colours, patterns and materials?',
-    a: 'Absolutely. Tell us about your space, lighting and budget and our team will recommend colours, textures and quantities that suit your style.',
+    q: 'What glass options do you have?',
+    a: 'Clear, tinted, reflective, blue, frosted (obscure), tempered (toughened), laminated (security) and double-glazed glass. Tinted and reflective glass cut glare and heat, frosted glass gives privacy in bathrooms, and tempered or laminated glass is used for doors, partitions and facades.',
   },
   {
-    q: 'What is the difference between WPC and SPC?',
-    a: 'WPC (wood plastic composite) is used for wall panels and decking and gives a warm, wood-like look. SPC (stone plastic composite) has a dense mineral core and is mainly used for hard-wearing flooring. We will recommend the right one for your room.',
+    q: 'Do you measure and install?',
+    a: 'Yes. We measure every opening before fabrication so windows fit properly, then our team installs, levels and seals them. Send us your sizes or building plan on WhatsApp, or book a site visit.',
   },
   {
-    q: 'Can I get a sample before I order?',
-    a: 'Yes. Ask us for samples of panels, flooring or tiles so you can check colour and texture in your own lighting before you buy.',
+    q: 'Do you do curtain walls, glass doors and shop fronts for commercial buildings?',
+    a: 'Yes. We handle curtain wall glazing, spider glass, frameless glass doors, automatic sensor doors, shop fronts and office glass partitions for offices, plazas, banks, hotels, churches and shops. Send us the drawings or book a site visit for a project quote.',
   },
   {
-    q: 'Do you deliver?',
-    a: 'Yes, we arrange delivery of your order. Contact us with your location and we will confirm delivery options and timelines.',
+    q: 'Do you offer trade prices for contractors and developers?',
+    a: 'Yes. Contractors, architects and estate developers get project pricing on bulk window and door orders. Send us your window schedule or drawings for an itemised quote.',
+  },
+  {
+    q: 'How long does it take to make and install windows?',
+    a: 'It depends on the number of windows, the glass you choose and when your site is ready. We confirm the fabrication and installation timeline on your quote, and larger curtain wall and facade jobs are scheduled per project.',
+  },
+  {
+    q: 'Do you work outside Lagos?',
+    a: 'Yes. We are based in Lagos and supply and install windows, doors and glass across Nigeria. Tell us your location when you request a quote.',
   },
 ];

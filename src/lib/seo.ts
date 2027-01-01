@@ -1,5 +1,5 @@
 import type { Article, SiteSettings } from './types';
-import type { Product } from './products';
+import { productGroupLabel, type Product } from './products';
 import { GOOGLE_PROFILE, OPENING_HOURS } from './google';
 
 const DEFAULT_SITE_URL =
@@ -13,14 +13,32 @@ export const DEFAULT_OG_IMAGE = {
   url: '/og-image.jpg',
   width: 1200,
   height: 675,
-  alt: 'Nasuru Windows: wall panels and interior decor supply in Lagos, Nigeria',
+  alt: 'Nasuru Windows Technologies: aluminium windows, glass doors and curtain wall in Lagos, Nigeria',
 };
 
-/** HomeGoodsStore / LocalBusiness schema, the core of local SEO for an interior deco supplier. */
+/** Services offered, listed in the LocalBusiness schema and used for keyword coverage. */
+export const SERVICES = [
+  'Aluminium casement windows',
+  'Aluminium sliding windows',
+  'Projected (awning) windows',
+  'Casement windows with burglary proof',
+  'Mosquito nets for windows',
+  'Aluminium and glass doors',
+  'Frameless glass doors',
+  'Curtain wall glazing',
+  'Spider glass facades',
+  'Shop fronts',
+  'Office glass partitions',
+  'Window glass replacement',
+];
+
+/** LocalBusiness schema (window and glazing contractor), the core of local SEO. */
 export function localBusinessJsonLd(s: SiteSettings) {
+  const lat = GOOGLE_PROFILE?.lat ?? s.lat;
+  const lng = GOOGLE_PROFILE?.lng ?? s.lng;
   return {
     '@context': 'https://schema.org',
-    '@type': 'HomeGoodsStore',
+    '@type': 'HomeAndConstructionBusiness',
     name: s.business_name,
     description: s.default_meta_description,
     url: SITE_URL,
@@ -38,13 +56,10 @@ export function localBusinessJsonLd(s: SiteSettings) {
           },
         }
       : {}),
-    // Admin-set coordinates win; otherwise use the Google Business Profile pin.
-    geo: {
-      '@type': 'GeoCoordinates',
-      latitude: s.lat ?? GOOGLE_PROFILE.lat,
-      longitude: s.lng ?? GOOGLE_PROFILE.lng,
-    },
-    hasMap: GOOGLE_PROFILE.mapsUrl,
+    ...(lat != null && lng != null
+      ? { geo: { '@type': 'GeoCoordinates', latitude: lat, longitude: lng } }
+      : {}),
+    ...(GOOGLE_PROFILE ? { hasMap: GOOGLE_PROFILE.mapsUrl } : {}),
     openingHoursSpecification: {
       '@type': 'OpeningHoursSpecification',
       dayOfWeek: OPENING_HOURS.days,
@@ -56,14 +71,27 @@ export function localBusinessJsonLd(s: SiteSettings) {
       { '@type': 'Country', name: s.country || 'Nigeria' },
     ],
     knowsAbout: [
-      'Interior decor',
-      'Curtains and blinds',
-      'Wallpapers',
-      'Wall panels',
-      'Flooring',
-      'Lighting',
-      'Upholstery fabrics',
+      'Aluminium windows',
+      'Aluminum windows',
+      'Casement windows',
+      'Sliding windows',
+      'Projected windows',
+      'Burglary-proof windows',
+      'Glass doors',
+      'Curtain wall',
+      'Structural glazing',
+      'Reflective and tinted glass',
+      'Double glazing',
+      'Office glass partitions',
     ],
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: 'Windows, doors and glass',
+      itemListElement: SERVICES.map((name) => ({
+        '@type': 'Offer',
+        itemOffered: { '@type': 'Service', name },
+      })),
+    },
     sameAs: [s.facebook_url, s.instagram_url, s.youtube_url, s.tiktok_url].filter(
       Boolean,
     ),
@@ -122,20 +150,15 @@ export function productJsonLd(product: Product, businessName: string) {
       ? [product.imageUrl]
       : [];
   const additionalProperty = [
-    { name: 'Listed size', value: product.size },
-    { name: 'Calculator dimensions', value: `${product.width} m × ${product.length} m` },
-    { name: 'Product type', value: product.kind },
-    ...(product.material ? [{ name: 'Material', value: product.material }] : []),
+    { name: 'Size', value: product.size },
+    ...(product.material ? [{ name: 'Frame / material', value: product.material }] : []),
+    ...(product.thicknessMm != null ? [{ name: 'Glass thickness', value: `${product.thicknessMm} mm` }] : []),
     ...(product.origin ? [{ name: 'Origin', value: product.origin }] : []),
-    ...(product.thicknessMm != null ? [{ name: 'Thickness', value: `${product.thicknessMm} mm` }] : []),
     ...(product.specifications ?? []),
   ].map(({ name, value }) => ({ '@type': 'PropertyValue', name, value }));
 
-  // Google's product rich results expect an availability and condition on the offer, and
-  // warn when priceValidUntil is missing. Default to in-stock, new, valid ~1 year out.
-  const priceValidUntil = new Date(Date.now() + 365 * 24 * 60 * 60 * 1000)
-    .toISOString()
-    .slice(0, 10);
+  // Catalogue prices are "from" guide prices (windows are made to size), so they are
+  // published as an AggregateOffer with a lowPrice rather than a fixed Offer price.
 
   return {
     '@context': 'https://schema.org',
@@ -144,17 +167,16 @@ export function productJsonLd(product: Product, businessName: string) {
     description: product.description || `${product.name}, ${product.size}.`,
     ...(imageUrls.length ? { image: imageUrls } : {}),
     brand: { '@type': 'Brand', name: businessName },
-    category: product.kind,
+    category: productGroupLabel(product),
     additionalProperty,
     ...(product.price !== null
       ? {
           offers: {
-            '@type': 'Offer',
+            '@type': 'AggregateOffer',
             priceCurrency: 'NGN',
-            price: product.price,
-            priceValidUntil,
+            lowPrice: product.price,
+            offerCount: 1,
             availability: 'https://schema.org/InStock',
-            itemCondition: 'https://schema.org/NewCondition',
             url: `${SITE_URL}/shop/${encodeURIComponent(product.id)}`,
             seller: { '@type': 'Organization', name: businessName, url: SITE_URL },
           },

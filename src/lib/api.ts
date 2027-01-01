@@ -27,8 +27,8 @@ async function get<T>(path: string, fallback: T, revalidate = REVALIDATE): Promi
 }
 
 export const DEFAULT_SITE_SETTINGS: SiteSettings = {
-  business_name: 'Nasuru Windows',
-  tagline: 'Interior Deco Supply: Curtains, Wallpapers, Wall Panels & Flooring',
+  business_name: 'Nasuru Windows Technologies',
+  tagline: 'Aluminium Windows, Doors, Curtain Wall & Glass in Lagos and across Nigeria',
   logo_url: null,
   primary_color: '#2F5D8C',
   secondary_color: '#FFFFFF',
@@ -36,7 +36,7 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
   phone: '',
   whatsapp: '',
   whatsapp_greeting:
-    'Welcome to Nasuru Windows. How can we help with your interior decor today?',
+    'Welcome to Nasuru Windows Technologies. Send us your window sizes and we will price them for you.',
   contact_name: '',
   contact_phone: '',
   email: '',
@@ -50,21 +50,20 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
   instagram_url: '',
   youtube_url: '',
   tiktok_url: '',
-  default_meta_title:
-    'Nasuru Windows: Wall Panels & Interior Decor in Lagos',
+  default_meta_title: 'Aluminium Windows & Glass Doors in Lagos | Nasuru Windows',
   default_meta_description:
-    'Nasuru Windows supplies curtains, wallpapers, wall panels, flooring, lighting and decor in Nigeria. Quality products, fair prices and free quotes.',
+    'Aluminium casement, sliding and projected windows, glass doors, curtain wall and burglary-proof windows, supplied and installed in Lagos and across Nigeria. Free quotes.',
   copyright_text: '',
 };
 
 const DEFAULT_HERO: HeroSettings = {
-  heading: 'Beautiful Windows Start with the Right Supplies',
+  heading: 'Aluminium Windows, Glass Doors & Curtain Walls Built to Last',
   subheading:
-    'Curtains, wallpapers, wall panels, flooring, lighting and decor: everything you need to style your space.',
+    'Casement, sliding and projected windows, frameless glass doors, shop fronts and glass facades, measured, fabricated and installed for homes, offices, shops and churches across Nigeria.',
   cta_label: 'Get a Free Quote',
   cta_href: '/about',
-  secondary_cta_label: 'Read Our Blog',
-  secondary_cta_href: '/articles',
+  secondary_cta_label: 'Estimate Your Windows',
+  secondary_cta_href: '/estimator',
   background_type: 'color',
   background_color: '#2F5D8C',
   text_color: '#FFFFFF',
@@ -82,16 +81,15 @@ export const getCarousel = () => get<CarouselImage[]>('/carousel', []);
 export const getAbout = () =>
   get<AboutContent>('/about', {
     headline: 'About {business_name}',
-    subheading:
-      'Your Interior Deco Supply Partner for Curtains, Wallpapers, Wall Panels, Flooring, Lighting & Decor',
+    subheading: 'Aluminium windows, doors and glass, supplied and installed across Nigeria',
     body_html:
-      '<p>Welcome to <strong>{business_name}</strong>, your one-stop interior deco supply store for homeowners, interior designers, contractors and property developers. We source and supply quality finishes and decor that turn ordinary rooms into beautiful, functional spaces.</p><h3>What We Supply</h3><p>From a single room refresh to a full fit-out, <strong>{business_name}</strong> stocks everything you need to bring your interior design vision to life:</p><ul><li><strong>Curtains, Blinds &amp; Upholstery Fabrics:</strong> Sheers, blackout curtains, roller and Roman blinds, plus premium fabrics for sofas, cushions and headboards.</li><li><strong>Wall Panels &amp; Wallpapers:</strong> WPC and PVC wall panels, fluted (ribbed) panels, acoustic panels, 3D and textured wallpapers for feature walls.</li><li><strong>Flexible Stone &amp; Tiles:</strong> lightweight flexible stone and ceramic-look cladding for walls, columns and fireplaces.</li><li><strong>Flooring &amp; Rugs:</strong> SPC, WPC and vinyl flooring, carpets and rugs that balance style with durability.</li><li><strong>Outdoor Decor:</strong> WPC decking, fence panels and cladding for patios, balconies and gardens.</li><li><strong>Ceilings &amp; Lighting:</strong> PVC and POP ceiling accessories, chandeliers, pendant lights, wall lights and LED strip lighting.</li><li><strong>Decor Accessories:</strong> Mirrors, vases, cushions, throws, artificial plants and finishing touches that complete a room.</li></ul><h3>Why Choose {business_name}?</h3><p>Great windows start with the right materials. Here is why homeowners, designers and developers rely on <strong>{business_name}</strong>:</p><ul><li><strong>Curated Quality:</strong> Every product is selected for finish, durability and lasting good looks.</li><li><strong>Wide Range of Styles:</strong> Modern, classic, minimalist or luxury, we stock designs for every taste and budget.</li><li><strong>Fair, Transparent Pricing:</strong> Competitive rates with honest quotes and trade pricing for bulk and project orders.</li><li><strong>Helpful Advice:</strong> Not sure what suits your space? Our team helps you choose colours, textures and quantities.</li></ul><h3>Our Commitment</h3><p>Whether you are furnishing a new home, refreshing an apartment, or outfitting an office, hotel or showroom, <strong>{business_name}</strong> is committed to supplying interior products that combine beauty, quality and value.</p>',
+      '<p><strong>{business_name}</strong> designs, fabricates and installs aluminium windows, doors and glass systems for homes, offices, shops, churches, schools, hotels and new developments across Lagos and Nigeria. From one replacement window to a full building facade, we measure accurately, build to your opening and fit it to last.</p><h3>What We Make and Install</h3><ul><li><strong>Aluminium casement windows:</strong> hinged windows that seal tightly against dust and rain, with optional built-in burglary proof and mosquito nets.</li><li><strong>Aluminium sliding windows:</strong> space-saving 2-track and 3-track windows with net tracks for kitchens, corridors and shops.</li><li><strong>Projected (awning) and fixed windows:</strong> for bathrooms, stairwells, tall walls and combination windows.</li><li><strong>Aluminium and glass doors:</strong> swing doors, sliding doors, frameless glass doors and automatic sensor doors.</li><li><strong>Curtain wall and glass facades:</strong> curtain wall glazing, spider glass and shop fronts for offices, plazas and churches.</li><li><strong>Office glass partitions:</strong> framed and frameless partitions that keep workspaces bright.</li><li><strong>Glass options:</strong> clear, tinted, reflective, frosted, tempered, laminated and double-glazed.</li></ul><h3>Why Choose {business_name}?</h3><ul><li><strong>Built for the Nigerian climate:</strong> frames, gaskets and glass that stand up to heat, harmattan dust and heavy rain.</li><li><strong>Accurate site measurement:</strong> we measure every opening before fabrication, so windows fit the first time.</li><li><strong>Fair, transparent pricing:</strong> itemised quotes with trade rates for contractors, developers and bulk orders.</li><li><strong>Professional installation:</strong> level fixing, sealed joints and a clean site when we leave.</li></ul><h3>Who We Work For</h3><p>Homeowners, landlords, architects, contractors, estate developers, churches, schools, banks, hotels and shop owners. Send us your window and door sizes, or book a site visit, for a free, no-obligation quote.</p>',
     image_url: null,
     stats: [
-      { label: 'Product Categories', value: '5+' },
-      { label: 'Happy Clients', value: '1,000+' },
-      { label: 'Quality Checked', value: '100%' },
-      { label: 'Free Quotes', value: 'Always' },
+      { label: 'Window & door systems', value: '15+' },
+      { label: 'Site measurement', value: 'Free' },
+      { label: 'Supply & installation', value: 'Nationwide' },
+      { label: 'Quotes', value: 'Free' },
     ],
     team: [],
   });

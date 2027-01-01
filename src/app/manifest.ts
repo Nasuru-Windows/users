@@ -2,10 +2,10 @@ import type { MetadataRoute } from 'next';
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: 'Nasuru Windows',
-    short_name: 'Nasuru',
+    name: 'Nasuru Windows Technologies',
+    short_name: 'Nasuru Windows',
     description:
-      'Interior deco supply: curtains, wallpapers, wall panels, flooring, lighting and decor accessories.',
+      'Aluminium windows, glass doors, curtain wall and glass, supplied and installed across Nigeria.',
     start_url: '/',
     display: 'standalone',
     background_color: '#f3f6fa',

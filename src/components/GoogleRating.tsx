@@ -15,6 +15,8 @@ export default function GoogleRating({
   link?: boolean;
   className?: string;
 }) {
+  // Hidden until the business has its own Google listing (see lib/google.ts).
+  if (!GOOGLE_PROFILE) return null;
   const { rating, reviewCount, reviewsUrl } = GOOGLE_PROFILE;
   const full = Math.round(rating);
   const text = `${rating.toFixed(1)} from ${reviewCount} Google review${reviewCount === 1 ? '' : 's'}`;
