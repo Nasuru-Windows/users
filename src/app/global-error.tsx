@@ -23,7 +23,7 @@ export default function GlobalError({ reset }: { error: Error; reset: () => void
           onClick={reset}
           style={{
             marginTop: '1.5rem',
-            background: '#2F5D8C',
+            background: '#8B0E14',
             color: '#fff',
             border: 0,
             borderRadius: '0',

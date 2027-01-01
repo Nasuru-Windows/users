@@ -8,7 +8,7 @@ import SocialIcons from '@/components/SocialIcons';
 
 /**
  * Admin-designed hero. With background_type "image" + an image it renders the
- * Cloudinary image under a blue gradient; otherwise it falls back to a rich
+ * Cloudinary image under a maroon gradient; otherwise it falls back to a rich
  * solid-color background (admin-set background_color / default_hero_color).
  */
 export default function Hero({
@@ -19,7 +19,7 @@ export default function Hero({
   settings: SiteSettings;
 }) {
   const useImage = hero.background_type === 'image' && !!hero.image_url;
-  const fallbackColor = hero.background_color || settings.default_hero_color || '#2F5D8C';
+  const fallbackColor = hero.background_color || settings.default_hero_color || '#3A0609';
 
   // Contact person + socials: all admin-set (site_settings). The hero contact
   // line uses the contact phone, falling back to the business phone.
@@ -54,11 +54,11 @@ export default function Hero({
             // pushed Speed Index up.
             className="object-cover lg:animate-kenburns"
           />
-          {/* blue gradient for legibility + brand warmth */}
+          {/* maroon gradient for legibility + brand warmth */}
           <div
             className="absolute inset-0"
             style={{
-              background: `linear-gradient(105deg, rgba(27,58,92,${0.55 + hero.overlay_opacity * 0.4}) 0%, rgba(27,58,92,${hero.overlay_opacity * 0.6}) 55%, rgba(20,33,47,0.35) 100%)`,
+              background: `linear-gradient(105deg, rgba(58,6,9,${0.55 + hero.overlay_opacity * 0.4}) 0%, rgba(58,6,9,${hero.overlay_opacity * 0.6}) 55%, rgba(26,18,20,0.35) 100%)`,
             }}
           />
         </>
@@ -68,7 +68,7 @@ export default function Hero({
           className="absolute inset-0"
           style={{
             background:
-              'radial-gradient(120% 120% at 80% 10%, rgba(201,162,39,0.18) 0%, rgba(201,162,39,0) 45%), linear-gradient(180deg, rgba(0,0,0,0) 40%, rgba(20,33,47,0.35) 100%)',
+              'radial-gradient(120% 120% at 80% 10%, rgba(212,146,26,0.18) 0%, rgba(212,146,26,0) 45%), linear-gradient(180deg, rgba(0,0,0,0) 40%, rgba(26,18,20,0.35) 100%)',
           }}
         />
       )}
@@ -95,7 +95,7 @@ export default function Hero({
               <SocialIcons settings={settings} />
             </div>
           )}
-          <span className="eyebrow mb-5" style={{ color: '#E9C75A' }}>
+          <span className="eyebrow mb-5" style={{ color: '#F0B84A' }}>
             Aluminium Windows · Glass Doors · Curtain Wall
           </span>
           <h1

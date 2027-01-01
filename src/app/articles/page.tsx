@@ -49,13 +49,13 @@ export default async function ArticlesPage({
     <div className="bg-brand-bg">
       <JsonLd data={breadcrumbJsonLd([{ name: 'Home', url: '/' }, { name: 'Articles', url: '/articles' }])} />
 
-      {/* Page header (blue band; sits under the transparent header) */}
+      {/* Page header (maroon band; sits under the transparent header) */}
       <section className="relative overflow-hidden bg-brand-deep pb-20 pt-36 text-center text-white">
         <div
           className="absolute inset-0"
           style={{
             background:
-              'radial-gradient(90% 130% at 50% 0%, rgba(201,162,39,0.18) 0%, rgba(201,162,39,0) 55%)',
+              'radial-gradient(90% 130% at 50% 0%, rgba(212,146,26,0.18) 0%, rgba(212,146,26,0) 55%)',
           }}
         />
         <div className="relative mx-auto max-w-2xl px-5">

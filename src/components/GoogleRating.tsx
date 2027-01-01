@@ -21,7 +21,7 @@ export default function GoogleRating({
   const full = Math.round(rating);
   const text = `${rating.toFixed(1)} from ${reviewCount} Google review${reviewCount === 1 ? '' : 's'}`;
   const textClass = tone === 'dark' ? 'text-white/90' : 'text-brand-ink';
-  const starClass = tone === 'dark' ? 'text-brand-gold' : 'text-[#B8860B]';
+  const starClass = tone === 'dark' ? 'text-brand-gold' : 'text-brand-gold';
 
   return (
     <div className={`flex flex-wrap items-center gap-2 text-sm ${textClass} ${className}`}>

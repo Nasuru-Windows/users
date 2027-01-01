@@ -20,7 +20,7 @@ const serif = Fraunces({
 });
 
 export const viewport: Viewport = {
-  themeColor: '#2F5D8C',
+  themeColor: '#8B0E14',
   width: 'device-width',
   initialScale: 1,
 };
@@ -35,7 +35,7 @@ import FloatingActions from '@/components/FloatingActions';
 // a wide logo isn't squished). Falls back to the default icon when no logo is set.
 function faviconFrom(url: string | null): string | undefined {
   if (!url || !url.includes('/upload/')) return undefined;
-  return url.replace('/upload/', '/upload/w_64,h_64,c_pad,b_rgb:f3f6fa,f_png/');
+  return url.replace('/upload/', '/upload/w_64,h_64,c_pad,b_rgb:faf6f2,f_png/');
 }
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -101,7 +101,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     if (!/^[0-9a-fA-F]{6}$/.test(full)) return fallback;
     return `${parseInt(full.slice(0, 2), 16)} ${parseInt(full.slice(2, 4), 16)} ${parseInt(full.slice(4, 6), 16)}`;
   };
-  const themeVars = `:root{--brand-primary:${channels(settings.primary_color, '47 93 140')};--brand-secondary:${channels(settings.secondary_color, '255 255 255')};}`;
+  const themeVars = `:root{--brand-primary:${channels(settings.primary_color, '139 14 20')};--brand-secondary:${channels(settings.secondary_color, '255 255 255')};}`;
 
   return (
     <html lang="en" className={`${sans.variable} ${serif.variable}`}>

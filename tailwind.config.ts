@@ -18,7 +18,7 @@ const config: Config = {
     extend: {
       colors: {
         brand: {
-          // Jean blue + gold luxury identity. Channel-based CSS vars so Tailwind
+          // Crimson + gold identity matched to the logo. Channel-based CSS vars so Tailwind
           // opacity modifiers (e.g. bg-brand-primary/10) work. Primary/secondary
           // are admin-overridable at runtime; the rest are fixed design tokens.
           DEFAULT: 'rgb(var(--brand-primary) / <alpha-value>)',
@@ -27,11 +27,11 @@ const config: Config = {
           gold: 'rgb(var(--brand-gold) / <alpha-value>)',
           // Deeper gold for gold text/icons on LIGHT backgrounds: bright brand gold
           // is only ~2.4:1 there (fails WCAG AA). This is ~5:1. Matches the eyebrow.
-          'gold-deep': '#86680e',
+          'gold-deep': '#8A5A05',
           bg: 'rgb(var(--brand-bg) / <alpha-value>)',
           ink: 'rgb(var(--brand-ink) / <alpha-value>)',
           secondary: 'rgb(var(--brand-secondary) / <alpha-value>)',
-          muted: '#5A6878',
+          muted: '#665A5B',
         },
       },
       fontFamily: {
@@ -42,9 +42,9 @@ const config: Config = {
         content: '1180px',
       },
       boxShadow: {
-        soft: '0 10px 30px -12px rgba(20, 33, 47, 0.18)',
-        card: '0 18px 40px -20px rgba(20, 33, 47, 0.25)',
-        gold: '0 10px 30px -10px rgba(201, 162, 39, 0.45)',
+        soft: '0 10px 30px -12px rgba(58, 6, 9, 0.16)',
+        card: '0 18px 40px -20px rgba(58, 6, 9, 0.24)',
+        gold: '0 10px 30px -10px rgba(212, 146, 26, 0.45)',
       },
       letterSpacing: {
         wider2: '0.12em',

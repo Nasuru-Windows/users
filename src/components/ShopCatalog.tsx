@@ -27,7 +27,8 @@ function formatPrice(price: number): string {
 
 /** Simple aluminium-frame drawing used until a product has its own photo. */
 function FrameIllustration({ group }: { group: ProductGroup }) {
-  const glass = 'linear-gradient(135deg, rgba(186,214,236,0.95) 0%, rgba(118,160,196,0.9) 45%, rgba(63,104,146,0.95) 100%)';
+  // Warm golden glass, echoing the sunlit window in the logo.
+  const glass = 'linear-gradient(135deg, rgba(255,226,160,0.95) 0%, rgba(226,160,48,0.92) 45%, rgba(150,78,12,0.95) 100%)';
   const pane = (key: string | number, extra = '') => (
     <div key={key} className={`relative overflow-hidden ${extra}`} style={{ background: glass }}>
       <div className="absolute -left-1/4 top-0 h-full w-1/3 rotate-12 bg-white/25 blur-[1px]" />
@@ -55,7 +56,7 @@ function FrameIllustration({ group }: { group: ProductGroup }) {
         className="h-40 w-36 border-[6px] border-slate-200 shadow-2xl sm:h-44 sm:w-40"
         style={{
           background:
-            'repeating-linear-gradient(0deg, rgba(255,255,255,0.35) 0 1px, transparent 1px 6px), repeating-linear-gradient(90deg, rgba(255,255,255,0.35) 0 1px, transparent 1px 6px), linear-gradient(135deg, #5f7f9c, #2e4a66)',
+            'repeating-linear-gradient(0deg, rgba(255,255,255,0.35) 0 1px, transparent 1px 6px), repeating-linear-gradient(90deg, rgba(255,255,255,0.35) 0 1px, transparent 1px 6px), linear-gradient(135deg, #7a1f22, #3a0609)',
         }}
       />
     );
@@ -89,7 +90,7 @@ function ProductArtwork({ product }: { product: Product }) {
       aria-label={`${product.name} illustration, photo coming soon`}
       className="relative flex aspect-[4/3] items-center justify-center overflow-hidden bg-gradient-to-br from-brand-deep via-brand-primary to-brand-deep"
     >
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_80%_10%,rgba(201,162,39,0.25),transparent_45%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_80%_10%,rgba(212,146,26,0.25),transparent_45%)]" />
       <div className="relative transition-transform duration-700 group-hover:scale-105">
         <FrameIllustration group={productGroup(product)} />
       </div>
@@ -243,7 +244,7 @@ export default function ShopCatalog({ products, whatsapp }: { products: Product[
   return (
     <>
       <section className="relative overflow-hidden bg-brand-deep text-white">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_80%_10%,rgba(201,162,39,0.2),transparent_38%),linear-gradient(120deg,rgba(20,33,47,0.2),transparent)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_80%_10%,rgba(212,146,26,0.2),transparent_38%),linear-gradient(120deg,rgba(26,18,20,0.2),transparent)]" />
         <div className="relative mx-auto grid max-w-content gap-10 px-5 pb-14 pt-36 sm:pb-16 lg:grid-cols-[1.2fr_0.8fr] lg:items-end lg:pb-20">
           <div>
             <span className="eyebrow text-brand-gold">Windows, doors &amp; glass</span>

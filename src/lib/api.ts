@@ -10,7 +10,11 @@ import type {
 } from './types';
 import { PRODUCTS, type Product } from './products';
 
-const BASE = process.env.NEXT_PUBLIC_BACKEND_URL || 'http://localhost:4000';
+// Production falls back to the live API so a missing Vercel env var can't silently empty the
+// site (every fetch below degrades to fallback content on failure, which hides the problem).
+const DEFAULT_BACKEND_URL =
+  process.env.NODE_ENV === 'production' ? 'https://windows-api.nasuru.com' : 'http://localhost:4000';
+const BASE = (process.env.NEXT_PUBLIC_BACKEND_URL || DEFAULT_BACKEND_URL).replace(/\/+$/, '');
 
 // Revalidate public content every 60s (ISR). Admin edits show up within a minute.
 const REVALIDATE = 60;
@@ -30,9 +34,9 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
   business_name: 'Nasuru Windows Technologies',
   tagline: 'Aluminium Windows, Doors, Curtain Wall & Glass in Lagos and across Nigeria',
   logo_url: null,
-  primary_color: '#2F5D8C',
+  primary_color: '#8B0E14',
   secondary_color: '#FFFFFF',
-  default_hero_color: '#2F5D8C',
+  default_hero_color: '#3A0609',
   phone: '',
   whatsapp: '',
   whatsapp_greeting:
@@ -65,7 +69,7 @@ const DEFAULT_HERO: HeroSettings = {
   secondary_cta_label: 'Estimate Your Windows',
   secondary_cta_href: '/estimator',
   background_type: 'color',
-  background_color: '#2F5D8C',
+  background_color: '#3A0609',
   text_color: '#FFFFFF',
   overlay_opacity: 0.45,
   image_url: null,
