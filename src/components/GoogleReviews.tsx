@@ -4,7 +4,7 @@ import ReviewsSlider from '@/components/ReviewsSlider';
 
 /** Real Google reviews from the Business Profile, with links to read all and leave a review. */
 export default function GoogleReviews() {
-  if (!GOOGLE_REVIEWS.length) return null;
+  if (!GOOGLE_PROFILE || !GOOGLE_REVIEWS.length) return null;
 
   return (
     <section className="bg-brand-deep py-20">
@@ -24,7 +24,7 @@ export default function GoogleReviews() {
             Read all {GOOGLE_PROFILE.reviewCount} reviews on Google
           </a>
           <a href={GOOGLE_PROFILE.reviewsUrl} target="_blank" rel="noopener noreferrer" className="btn-outline">
-            Bought from us? Leave a review
+            Worked with us? Leave a review
           </a>
         </div>
       </div>

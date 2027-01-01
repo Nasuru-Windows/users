@@ -7,7 +7,7 @@ import JsonLd from '@/components/JsonLd';
 import ProductGallery from '@/components/ProductGallery';
 import ProductVideos from '@/components/ProductVideos';
 import { getProduct, getSiteSettings } from '@/lib/api';
-import type { ProductGalleryImage } from '@/lib/products';
+import { productGroupLabel, type ProductGalleryImage } from '@/lib/products';
 import {
   DEFAULT_OG_IMAGE,
   breadcrumbJsonLd,
@@ -33,7 +33,10 @@ function getGalleryImages(product: Awaited<ReturnType<typeof getProduct>>): Prod
 }
 
 function productDescription(product: NonNullable<Awaited<ReturnType<typeof getProduct>>>): string {
-  return product.description?.trim() || `${product.name} in ${product.size}. Contact Nasuru Windows for availability and delivery options.`;
+  return (
+    product.description?.trim() ||
+    `${product.name}, ${product.size}. Made to size and installed across Nigeria. Send your window sizes to Nasuru Windows Technologies for a free quote.`
+  );
 }
 
 export async function generateMetadata({ params }: ProductPageProps): Promise<Metadata> {
@@ -72,24 +75,26 @@ export default async function ProductPage({ params }: ProductPageProps) {
   const images = getGalleryImages(product);
   const digits = settings.whatsapp.replace(/\D/g, '');
   const orderMessage = [
-    `Hello ${settings.business_name}, I would like to know more about:`,
+    `Hello ${settings.business_name}, I would like a quote for:`,
     `${product.name} (${product.size})`,
     product.price === null
-      ? 'Please confirm the current price.'
-      : `Catalog price: ₦${Math.round(product.price).toLocaleString('en-NG')} per ${product.unitName}.`,
-    'Please confirm availability and delivery options.',
+      ? 'Please send me a price.'
+      : `Guide price from ₦${Math.round(product.price).toLocaleString('en-NG')} per ${product.unitName}.`,
+    'My sizes (width x height) and quantity: ',
+    'Please confirm the price, glass options and installation.',
   ].join('\n');
   const orderHref = digits
     ? `https://wa.me/${digits}?text=${encodeURIComponent(orderMessage)}`
     : '/about';
 
   const specifications = [
-    { name: 'Listed size', value: product.size },
-    { name: 'Calculator dimensions', value: `${product.width} m × ${product.length} m` },
-    { name: 'Calculator item type', value: product.kind === 'strip' ? 'Upright strip panel' : product.kind === 'roll' ? 'Roll' : 'Sheet or board' },
-    ...(product.material ? [{ name: 'Material', value: product.material }] : []),
+    { name: 'Size', value: product.size },
+    { name: 'Type', value: productGroupLabel(product) },
+    ...(product.material ? [{ name: 'Frame / material', value: product.material }] : []),
+    ...(product.thicknessMm != null ? [{ name: 'Glass thickness', value: `${product.thicknessMm} mm` }] : []),
     ...(product.origin ? [{ name: 'Origin', value: product.origin }] : []),
-    ...(product.thicknessMm != null ? [{ name: 'Thickness', value: `${product.thicknessMm} mm` }] : []),
+    { name: 'Glass options', value: 'Clear, tinted, reflective, frosted, tempered or laminated' },
+    { name: 'Frame colours', value: 'White, grey, black, bronze or wood-grain' },
     ...(product.specifications ?? []),
   ];
 
@@ -126,7 +131,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
           <div className="self-start lg:sticky lg:top-8">
             {product.featured && (
               <span className="inline-flex rounded-full bg-brand-gold/20 px-3 py-1 text-[10px] font-bold uppercase tracking-wide text-brand-ink">
-                Popular finish
+                Popular choice
               </span>
             )}
             <h1 className="mt-3 font-serif text-3xl font-semibold leading-tight text-brand-ink sm:text-4xl">
@@ -138,13 +143,19 @@ export default async function ProductPage({ params }: ProductPageProps) {
             </p>
 
             <div className="mt-6 rounded-2xl border border-brand-ink/8 bg-white p-5 shadow-soft">
-              <p className="text-xs font-semibold uppercase tracking-wide text-brand-muted">Catalog price</p>
+              <p className="text-xs font-semibold uppercase tracking-wide text-brand-muted">
+                {product.price === null ? 'Price' : 'Guide price from'}
+              </p>
               <p className="mt-1 font-serif text-3xl font-semibold text-brand-ink">
                 {product.price === null
-                  ? 'Ask for price'
+                  ? 'Quote on request'
                   : `₦${Math.round(product.price).toLocaleString('en-NG')}`}
               </p>
-              {product.price !== null && <p className="mt-1 text-sm text-brand-muted">per {product.unitName}</p>}
+              {product.price !== null && (
+                <p className="mt-1 text-sm text-brand-muted">
+                  per {product.unitName}, for the size shown with standard glass
+                </p>
+              )}
               <div className="mt-5 grid gap-3 sm:grid-cols-2">
                 <a
                   href={orderHref}
@@ -153,12 +164,18 @@ export default async function ProductPage({ params }: ProductPageProps) {
                   className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-[#20c765] px-4 py-3 text-sm font-bold text-white transition-colors hover:bg-[#16ad55] focus:outline-none focus:ring-2 focus:ring-[#20c765] focus:ring-offset-2"
                 >
                   <MessageCircle size={17} aria-hidden="true" />
-                  {digits ? 'Chat to order' : 'Request details'}
+                  {digits ? 'Get a quote on WhatsApp' : 'Request a quote'}
                 </a>
+                <Link
+                  href="/estimator"
+                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border border-brand-primary/30 px-4 py-3 text-sm font-bold text-brand-primary transition-colors hover:border-brand-primary hover:bg-brand-primary hover:text-white"
+                >
+                  Estimate your windows
+                </Link>
               </div>
               {product.guide && (
                 <Link href={product.guide} className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-brand-primary hover:underline">
-                  Read the product guide <ArrowRight size={15} aria-hidden="true" />
+                  Read the price guide <ArrowRight size={15} aria-hidden="true" />
                 </Link>
               )}
             </div>
@@ -182,9 +199,9 @@ export default async function ProductPage({ params }: ProductPageProps) {
         <section className="border-t border-brand-ink/8 bg-white py-12">
           <div className="mx-auto max-w-content px-5">
             <div className="mb-5">
-              <span className="eyebrow">Real spaces</span>
-              <h2 className="mt-2 font-serif text-3xl font-semibold text-brand-ink">Customer photos</h2>
-              <p className="mt-2 text-sm text-brand-muted">See how customers have used this finish in their spaces.</p>
+              <span className="eyebrow">Real projects</span>
+              <h2 className="mt-2 font-serif text-3xl font-semibold text-brand-ink">Installed for our customers</h2>
+              <p className="mt-2 text-sm text-brand-muted">See this product fitted in homes and buildings we have worked on.</p>
             </div>
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {images.filter((image) => image.category === 'customer').map((image, index) => (
@@ -192,7 +209,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
                   <div className="relative aspect-[4/3]">
                     <Image
                       src={image.url}
-                      alt={image.alt || `${product.name} in a customer space`}
+                      alt={image.alt || `${product.name} installed at a customer site`}
                       fill
                       sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                       className="object-cover"

@@ -30,7 +30,7 @@ export default function FloatingActions({
   const digits = (whatsapp || '').replace(/\D/g, '');
   const greetingText =
     greeting?.trim() ||
-    `Welcome to ${businessName}. How can we help with your interior decor today?`;
+    `Welcome to ${businessName}. Send us your window sizes and we will price them for you.`;
   const showBadge = !open && !dismissed;
 
   useEffect(() => {
@@ -68,14 +68,14 @@ export default function FloatingActions({
   function startChat() {
     const text =
       message.trim() ||
-      `Hello ${businessName}, I'd like a quote on interior decor supplies.`;
+      `Hello ${businessName}, I'd like a quote for windows.`;
     window.open(`https://wa.me/${digits}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
   }
 
   return (
     // The wrapper is click-through (pointer-events-none): the closed popup still takes up a
     // 20rem x ~450px box, and on phones that box covered the lower half of the screen and
-    // swallowed taps meant for the page (e.g. the calculator fields). Only the visible
+    // swallowed taps meant for the page (e.g. the estimator fields). Only the visible
     // controls opt back in with pointer-events-auto.
     <div ref={ref} className="pointer-events-none fixed bottom-5 right-5 z-50 flex flex-col items-end gap-3">
       <button

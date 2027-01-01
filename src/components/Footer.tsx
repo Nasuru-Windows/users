@@ -7,7 +7,7 @@ import SocialIcons from '@/components/SocialIcons';
 
 export default function Footer({ settings }: { settings?: Partial<SiteSettings> | null }) {
   const s = settings || {};
-  const businessName = (s.business_name || 'Nasuru Windows').trim();
+  const businessName = (s.business_name || 'Nasuru Windows Technologies').trim();
   const { first: firstPart, second: secondPart } = formatBusinessName(businessName);
   const displayAddress = formatAddress(s);
 
@@ -16,7 +16,7 @@ export default function Footer({ settings }: { settings?: Partial<SiteSettings> 
   const rawCopyright =
     s.copyright_text && s.copyright_text.trim()
       ? s.copyright_text
-      : `© {year} {business_name}. Interior decor supplies for beautiful homes and spaces.`;
+      : `© {year} {business_name}. Aluminium windows, doors and glass across Nigeria.`;
 
   const copyrightText = rawCopyright
     .replace(/{business_name}/gi, businessName)
@@ -42,9 +42,11 @@ export default function Footer({ settings }: { settings?: Partial<SiteSettings> 
           <p className="mb-4 text-xs font-bold uppercase tracking-wider2 text-brand-gold">Explore</p>
           {/* Anchor text differs from the header nav so each internal link label is unique on the page. */}
           <ul className="space-y-2.5 text-sm text-white/75">
-            <li><Link href="/articles" className="transition-colors hover:text-white">Price Guides &amp; Decor Articles</Link></li>
-            <li><Link href="/about" className="transition-colors hover:text-white">About Nasuru Windows</Link></li>
-            <li><Link href="/return-policy" className="transition-colors hover:text-white">Return &amp; Refund Policy</Link></li>
+            <li><Link href="/shop" className="transition-colors hover:text-white">Aluminium Windows &amp; Doors</Link></li>
+            <li><Link href="/estimator" className="transition-colors hover:text-white">Window Cost Estimator</Link></li>
+            <li><Link href="/articles" className="transition-colors hover:text-white">Window Price Guides</Link></li>
+            <li><Link href="/about" className="transition-colors hover:text-white">About {businessName}</Link></li>
+            <li><Link href="/return-policy" className="transition-colors hover:text-white">Orders, Returns &amp; Warranty</Link></li>
           </ul>
         </div>
 

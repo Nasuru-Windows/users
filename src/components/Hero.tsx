@@ -51,7 +51,7 @@ export default function Hero({
             // but cuts the download by over half (1440px: 377 KB at q40, 264 KB at q30).
             quality={30}
             // Slow zoom on desktop only: on phones it kept the screen changing for 14s, which
-            // pushed Speed Index up, and the hero sits behind the calculator there anyway.
+            // pushed Speed Index up.
             className="object-cover lg:animate-kenburns"
           />
           {/* blue gradient for legibility + brand warmth */}
@@ -96,7 +96,7 @@ export default function Hero({
             </div>
           )}
           <span className="eyebrow mb-5" style={{ color: '#E9C75A' }}>
-            Interior Deco Supply
+            Aluminium Windows · Glass Doors · Curtain Wall
           </span>
           <h1
             className="font-serif text-4xl font-semibold leading-[1.08] sm:text-5xl xl:text-6xl"
@@ -122,7 +122,7 @@ export default function Hero({
               </Link>
             )}
             <Link href="/shop" className="btn-outline px-8 py-3.5">
-              <ShoppingBag size={18} aria-hidden="true" /> Shop Products
+              <ShoppingBag size={18} aria-hidden="true" /> Windows &amp; Prices
             </Link>
             {hero.secondary_cta_label && (
               <Link href={hero.secondary_cta_href || '/articles'} className="btn-outline px-8 py-3.5">

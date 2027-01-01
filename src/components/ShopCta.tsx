@@ -7,8 +7,8 @@ import { ShoppingBag } from 'lucide-react';
  * so it adds nothing to client JS or the Lighthouse score.
  */
 export default function ShopCta({
-  heading = 'Ready to transform your space?',
-  text = 'Browse our wall panels, marble sheets, curtains, flooring and decor, with prices and delivery across Nigeria.',
+  heading = 'Ready for new windows?',
+  text = 'See our aluminium casement and sliding windows, glass doors and curtain wall systems with guide prices, or send us your sizes for a free quote.',
   className = '',
 }: {
   heading?: string;
@@ -25,7 +25,7 @@ export default function ShopCta({
           </div>
           <div className="flex shrink-0 flex-wrap gap-3">
             <Link href="/shop" className="btn-gold">
-              <ShoppingBag size={18} aria-hidden="true" /> Shop Products
+              <ShoppingBag size={18} aria-hidden="true" /> Windows &amp; Prices
             </Link>
             <Link href="/about" className="btn-ghost">
               Get a Free Quote

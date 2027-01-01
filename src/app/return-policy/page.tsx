@@ -8,15 +8,15 @@ export const revalidate = 60;
 
 export async function generateMetadata(): Promise<Metadata> {
   const s = await getSiteSettings();
-  const businessName = s.business_name || 'Nasuru Windows';
+  const businessName = s.business_name || 'Nasuru Windows Technologies';
 
   return {
-    title: 'Return & Refund Policy',
-    description: `Read ${businessName}'s return, exchange, and refund policy for wall panels, wallpapers, flooring, lighting, and interior decor supplies.`,
+    title: 'Orders, Returns & Warranty Policy',
+    description: `How ${businessName} handles window and door orders: measurement, made-to-measure fabrication, deposits, installation, defects, returns and warranty.`,
     alternates: { canonical: '/return-policy' },
     openGraph: {
-      title: `Return & Refund Policy | ${businessName}`,
-      description: `Clear return, exchange, and damaged-item replacement guidelines for orders from ${businessName}.`,
+      title: `Orders, Returns & Warranty Policy | ${businessName}`,
+      description: `Clear guidelines on made-to-measure windows, doors and glass from ${businessName}.`,
       url: '/return-policy',
       images: [DEFAULT_OG_IMAGE],
     },
@@ -25,7 +25,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function ReturnPolicyPage() {
   const settings = await getSiteSettings();
-  const businessName = settings.business_name || 'Nasuru Windows';
+  const businessName = settings.business_name || 'Nasuru Windows Technologies';
   const displayAddress = formatAddress(settings);
   const whatsappDigits = settings.whatsapp ? settings.whatsapp.replace(/\D/g, '') : '';
 
@@ -34,7 +34,7 @@ export default async function ReturnPolicyPage() {
       <JsonLd
         data={breadcrumbJsonLd([
           { name: 'Home', url: '/' },
-          { name: 'Return Policy', url: '/return-policy' },
+          { name: 'Orders, Returns & Warranty', url: '/return-policy' },
         ])}
       />
 
@@ -47,12 +47,12 @@ export default async function ReturnPolicyPage() {
           }}
         />
         <div className="relative mx-auto max-w-2xl px-5">
-          <span className="eyebrow justify-center">Store Policy</span>
+          <span className="eyebrow justify-center">Our Policy</span>
           <h1 className="mt-4 font-serif text-4xl font-semibold sm:text-5xl">
-            Return &amp; Refund Policy
+            Orders, Returns &amp; Warranty
           </h1>
           <p className="mt-4 text-white/80">
-            Clear guidelines on returns, exchanges, and damaged-item replacements at {businessName}.
+            How {businessName} measures, makes, installs and stands behind your windows, doors and glass.
           </p>
         </div>
       </section>
@@ -61,100 +61,99 @@ export default async function ReturnPolicyPage() {
         <div className="space-y-8">
           <div className="rounded-2xl border border-brand-ink/8 bg-white p-7 shadow-soft sm:p-9">
             <h2 className="font-serif text-2xl font-semibold text-brand-primary">
-              1. Return Eligibility &amp; Window
+              1. Measurement &amp; Quotation
             </h2>
             <p className="mt-3 leading-relaxed text-brand-muted">
-              We want you to be completely satisfied with your interior decor supplies. Eligible
-              items purchased from {businessName} may be returned or exchanged within{' '}
-              <strong className="font-semibold text-brand-ink">7 days</strong> of delivery or
-              showroom pickup, provided they meet all of the following conditions:
+              Windows, doors and glass are made to measure. Your quotation lists each item with its
+              size, aluminium profile, frame colour, glass type and any burglary proof, nets or
+              accessories. Please check every line before you confirm.
             </p>
             <ul className="mt-4 list-disc space-y-2 pl-5 text-brand-muted">
-              <li>Items are unused, uncut, uninstalled, and in the same condition received.</li>
-              <li>Original packaging, protective films, labels, and accessories are intact.</li>
-              <li>You provide the original invoice, receipt, or order reference number.</li>
+              <li>
+                Where we measure your openings, we fabricate to our measurements. Where you supply the
+                sizes, we fabricate to the sizes you give us.
+              </li>
+              <li>Openings should be finished (plastered and squared) before final measurement.</li>
+              <li>Prices on the website are guide prices; your written quotation is the final price.</li>
             </ul>
           </div>
 
           <div className="rounded-2xl border border-brand-ink/8 bg-white p-7 shadow-soft sm:p-9">
             <h2 className="font-serif text-2xl font-semibold text-brand-primary">
-              2. Non-Returnable Items
+              2. Confirming Your Order
             </h2>
             <p className="mt-3 leading-relaxed text-brand-muted">
-              Due to the nature of interior finishing materials, the following items cannot be
-              returned unless they arrive damaged or defective:
+              Fabrication starts once you confirm the quotation and pay the agreed deposit. The
+              deposit, balance and timeline are stated on your quotation or invoice. Changes to sizes,
+              colours or glass after fabrication has started may attract extra cost.
+            </p>
+          </div>
+
+          <div className="rounded-2xl border border-brand-ink/8 bg-white p-7 shadow-soft sm:p-9">
+            <h2 className="font-serif text-2xl font-semibold text-brand-primary">
+              3. Made-to-Measure Items &amp; Returns
+            </h2>
+            <p className="mt-3 leading-relaxed text-brand-muted">
+              Because every window, door, partition and glass panel is cut to a specific opening, the
+              following cannot be returned or refunded unless they are defective:
+            </p>
+            <ul className="mt-4 list-disc space-y-2 pl-5 text-brand-muted">
+              <li>Windows, doors, shop fronts, partitions and curtain wall made to your sizes or drawings.</li>
+              <li>Glass cut to size, including tinted, reflective, tempered, laminated and double-glazed units.</li>
+              <li>Items that have been installed, altered or fitted by someone else.</li>
+            </ul>
+            <p className="mt-3 leading-relaxed text-brand-muted">
+              Standard, uncut stock items (for example accessories and hardware) may be returned
+              unused, in their original packaging, with your receipt, within the period stated on your
+              invoice.
+            </p>
+          </div>
+
+          <div className="rounded-2xl border border-brand-ink/8 bg-white p-7 shadow-soft sm:p-9">
+            <h2 className="font-serif text-2xl font-semibold text-brand-primary">
+              4. Delivery, Installation &amp; Defects
+            </h2>
+            <p className="mt-3 leading-relaxed text-brand-muted">
+              Please inspect your windows, doors and glass at delivery and when installation is
+              complete. If anything arrives damaged, defective or different from your quotation:
             </p>
             <ul className="mt-4 list-disc space-y-2 pl-5 text-brand-muted">
               <li>
-                Custom-cut, trimmed, or made-to-order materials (including custom curtains, blinds,
-                or panels cut to project dimensions).
+                Tell us within <strong className="font-semibold text-brand-ink">48 hours</strong>, with clear photos or a short video and your
+                invoice or quotation number.
               </li>
               <li>
-                Opened or partially used consumables such as adhesives, silicones, sealants,
-                grouts, or primers.
+                Once verified, we will repair, re-fabricate or replace the affected item at no extra
+                cost to you.
               </li>
               <li>
-                Wall panels, marble sheets, or flooring that have been installed, glued, or altered
-                after delivery.
+                Glass breakage caused after handover (impact, building work or accidents) is not a
+                defect, but we can replace the glass at the current price.
               </li>
-              <li>Clearance, promotional, or final-sale items marked as non-returnable.</li>
             </ul>
           </div>
 
           <div className="rounded-2xl border border-brand-ink/8 bg-white p-7 shadow-soft sm:p-9">
             <h2 className="font-serif text-2xl font-semibold text-brand-primary">
-              3. Damaged, Defective, or Incorrect Items
+              5. Warranty
             </h2>
             <p className="mt-3 leading-relaxed text-brand-muted">
-              Please inspect all panels, sheets, lighting, and accessories upon delivery or pickup.
-              If an item arrives damaged, defective, or different from what you ordered:
+              We stand behind our fabrication and installation. The warranty period for your job is
+              stated on your invoice. It covers faults in workmanship, such as sashes that do not
+              close properly, failed seals or loose fittings, under normal use. It does not cover damage
+              from impact, structural movement in the building, alterations by others, or lack of
+              basic cleaning and maintenance.
             </p>
-            <ul className="mt-4 list-disc space-y-2 pl-5 text-brand-muted">
-              <li>
-                Notify us within <strong className="font-semibold text-brand-ink">48 hours</strong>{' '}
-                of receiving your order.
-              </li>
-              <li>
-                Share clear photos or a short video of the issue along with your invoice or order
-                reference.
-              </li>
-              <li>
-                Once verified, we will arrange a free replacement, exchange, or full refund at no
-                extra delivery cost to you.
-              </li>
-            </ul>
           </div>
 
           <div className="rounded-2xl border border-brand-ink/8 bg-white p-7 shadow-soft sm:p-9">
             <h2 className="font-serif text-2xl font-semibold text-brand-primary">
-              4. How to Initiate a Return
-            </h2>
-            <ol className="mt-4 list-decimal space-y-2.5 pl-5 text-brand-muted">
-              <li>
-                Contact our support team via phone, email, or WhatsApp with your invoice number and
-                the reason for the return.
-              </li>
-              <li>
-                Our team will confirm eligibility and provide return drop-off or pickup
-                instructions.
-              </li>
-              <li>
-                For non-defective returns (such as excess quantities or change of mind), the
-                customer is responsible for return transport or courier fees.
-              </li>
-            </ol>
-          </div>
-
-          <div className="rounded-2xl border border-brand-ink/8 bg-white p-7 shadow-soft sm:p-9">
-            <h2 className="font-serif text-2xl font-semibold text-brand-primary">
-              5. Inspections, Exchanges &amp; Refunds
+              6. Refunds
             </h2>
             <p className="mt-3 leading-relaxed text-brand-muted">
-              Returned items are inspected within{' '}
-              <strong className="font-semibold text-brand-ink">2 to 3 business days</strong> of
-              receipt. Once approved, you may choose an exchange, store credit, or a refund to your
-              original payment method. Approved refunds are processed within{' '}
-              <strong className="font-semibold text-brand-ink">5 to 7 business days</strong>.
+              Where a refund is agreed, it is paid to your original payment method within 
+              <strong className="font-semibold text-brand-ink">5 to 7 business days</strong> of approval. Deposits already used for
+              fabrication of made-to-measure items are not refundable if the order is cancelled.
             </p>
           </div>
         </div>
@@ -165,7 +164,7 @@ export default async function ReturnPolicyPage() {
           <div className="mb-10 text-center">
             <span className="eyebrow justify-center">Need Help?</span>
             <h2 className="mt-3 font-serif text-3xl font-semibold text-brand-ink sm:text-4xl">
-              Contact {businessName} Support
+              Contact {businessName}
             </h2>
           </div>
           <div className="grid gap-6 text-center sm:grid-cols-3">

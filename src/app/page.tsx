@@ -1,6 +1,19 @@
 import Link from 'next/link';
 import Image from 'next/image';
-import { ShieldCheck, Truck, Award, PhoneCall, LayoutGrid, Sparkles, ArrowRight } from 'lucide-react';
+import {
+  ShieldCheck,
+  Ruler,
+  Factory,
+  Wrench,
+  ArrowRight,
+  CloudRain,
+  House,
+  Building2,
+  Store,
+  Church,
+  School,
+  Hotel,
+} from 'lucide-react';
 import { getAbout, getArticles, getCarousel, getHero, getSiteSettings } from '@/lib/api';
 import Hero from '@/components/Hero';
 import Carousel from '@/components/Carousel';
@@ -13,48 +26,86 @@ import Team from '@/components/Team';
 import JsonLd from '@/components/JsonLd';
 import { faqJsonLd } from '@/lib/seo';
 import { FAQS } from '@/lib/faq';
-import { GOOGLE_PROFILE } from '@/lib/google';
 
 export const revalidate = 60;
 
 const STATS = [
-  { value: '5+', label: 'Product categories' },
-  { value: `${GOOGLE_PROFILE.rating.toFixed(1)}★`, label: 'Google rating' },
-  { value: 'Trade', label: 'Pricing for pros' },
+  { value: '15+', label: 'Window, door & glass systems' },
+  { value: 'Free', label: 'Site measurement in Lagos' },
+  { value: '100%', label: 'Made to measure' },
   { value: 'Free', label: 'Quotes' },
 ];
 
 const FEATURES = [
-  { icon: ShieldCheck, title: 'Quality Materials', text: 'Curtains, wallpapers, wall panels and flooring selected for finish and durability.' },
-  { icon: Truck, title: 'Supply & Delivery', text: 'Reliable supply for single rooms and full project fit-outs.' },
-  { icon: Award, title: 'Trusted by Designers', text: 'The go-to deco supplier for homeowners, interior designers and contractors.' },
+  {
+    icon: CloudRain,
+    title: 'Built for the Nigerian Climate',
+    text: 'Quality aluminium profiles, rubber gaskets and sealed joints that keep out harmattan dust and heavy rain, and never rust, warp or attract termites.',
+  },
+  {
+    icon: ShieldCheck,
+    title: 'Security Built In',
+    text: 'Casement windows with burglary proof, stainless security mesh and laminated glass that protect your home without blocking the view.',
+  },
+  {
+    icon: Ruler,
+    title: 'Measured and Made to Fit',
+    text: 'We measure every opening on site and fabricate to size, so windows and doors fit square, open smoothly and seal properly.',
+  },
 ];
 
 const CATEGORIES = [
-  { title: 'Wall Panels', text: 'WPC, PVC and fluted panels for feature walls, TV backdrops and lobbies.' },
-  { title: 'Acoustic Panels', text: 'Sound-softening panels that reduce echo in offices, studios and homes.' },
-  { title: 'Flooring', text: 'SPC, WPC and vinyl flooring in wood, stone and concrete looks.' },
-  { title: 'Outdoor Decor', text: 'Decking, fence panels and cladding built for patios, balconies and gardens.' },
-  { title: 'Stone & Tiles', text: 'Lightweight flexible stone and ceramic-look cladding for walls and columns.' },
-  { title: 'Curtains & Wallpaper', text: 'Curtains, blinds, upholstery fabrics and wallpapers to finish the room.' },
+  {
+    title: 'Aluminium Casement Windows',
+    text: 'Hinged casement windows that seal tightly, with optional burglary proof and mosquito nets built into the frame.',
+  },
+  {
+    title: 'Aluminium Sliding Windows',
+    text: '2-track and 3-track sliding windows with net tracks for kitchens, corridors, shops and offices.',
+  },
+  {
+    title: 'Projected & Fixed Windows',
+    text: 'Top-hung projected (awning) windows and fixed picture windows for bathrooms, stairwells and tall walls.',
+  },
+  {
+    title: 'Aluminium & Glass Doors',
+    text: 'Swing doors, sliding patio doors, frameless glass doors and automatic sensor doors for homes and businesses.',
+  },
+  {
+    title: 'Curtain Wall & Glass Facades',
+    text: 'Curtain wall glazing, spider glass and structural glazing for offices, plazas, hotels and churches.',
+  },
+  {
+    title: 'Shop Fronts & Office Partitions',
+    text: 'Aluminium and frameless glass shop fronts, plus framed and frameless office glass partitions.',
+  },
+];
+
+const SECTORS = [
+  { icon: House, title: 'Homes & Estates', text: 'Bungalows, duplexes, flats and estate projects.' },
+  { icon: Building2, title: 'Offices & Plazas', text: 'Curtain walls, partitions and entrance doors.' },
+  { icon: Store, title: 'Shops & Showrooms', text: 'Shop fronts, display glass and glass doors.' },
+  { icon: Church, title: 'Churches & Mosques', text: 'Tall windows and glass for worship centres and halls.' },
+  { icon: School, title: 'Schools & Hospitals', text: 'Durable, easy-to-clean windows for busy buildings.' },
+  { icon: Hotel, title: 'Hotels & Restaurants', text: 'Glass facades, sliding doors and balconies.' },
 ];
 
 const STEPS = [
-  { icon: PhoneCall, title: 'Get a Free Quote', text: "Tell us your room size and style, we'll price it, no obligation." },
-  { icon: LayoutGrid, title: 'Choose Your Style', text: 'Pick from curtains, wallpapers, panels, flooring and decor in your colours.' },
-  { icon: Truck, title: 'Fast Delivery', text: 'Delivered to your home or project site.' },
-  { icon: Sparkles, title: 'Expert Advice', text: 'Our team helps you match colours, textures and quantities.' },
+  { icon: Ruler, title: 'Free Measurement', text: 'Send your window sizes or plan, or we visit your site to measure every opening.' },
+  { icon: ShieldCheck, title: 'Choose Your Windows', text: 'Pick the window type, frame colour, glass, burglary proof and nets. We give you an itemised quote.' },
+  { icon: Factory, title: 'Fabrication', text: 'Your windows and doors are cut and assembled to size in our aluminium workshop.' },
+  { icon: Wrench, title: 'Installation', text: 'Our team fixes, levels and seals everything, then leaves your site clean.' },
 ];
 
-// Keyword anchors for the 2026 price guides. Labels deliberately differ from the article titles
-// shown in the "Latest Articles" cards so no anchor text repeats on the page.
+// Keyword anchors for the window price guides. Labels deliberately differ from the article
+// titles shown in the "Latest Articles" cards so no anchor text repeats on the page.
 const PRICE_GUIDES = [
-  { label: 'marble sticker prices', slug: 'price-of-marble-stickers-in-nigeria-lagos-2026' },
-  { label: 'self-adhesive marble sticker rolls', slug: 'price-of-self-adhesive-marble-stickers-in-nigeria-lagos-2026' },
-  { label: 'UV marble sheet prices', slug: 'price-of-marble-sheets-in-nigeria-lagos-2026' },
-  { label: 'acrylic marble board prices', slug: 'price-of-acrylic-marble-board-in-nigeria-lagos-2026' },
-  { label: 'fluted wall panel prices', slug: 'price-of-fluted-wall-panels-in-nigeria-lagos-2026' },
-  { label: 'PU stone panel prices', slug: 'price-of-pu-stone-wall-panels-in-nigeria-lagos-2026' },
+  { label: 'casement window prices', slug: 'casement-window-prices-in-nigeria-2026' },
+  { label: 'sliding window prices', slug: 'sliding-window-prices-in-nigeria-2026' },
+  { label: 'aluminium window prices', slug: 'aluminium-window-prices-in-nigeria-2026' },
+  { label: 'burglary-proof window costs', slug: 'security-and-burglary-proof-window-prices-in-nigeria' },
+  { label: 'window glass prices', slug: 'window-glass-types-and-prices-in-nigeria' },
+  { label: 'the cost of windows for a 3-bedroom bungalow', slug: 'cost-of-windows-for-a-3-bedroom-bungalow-in-nigeria' },
 ];
 
 export default async function HomePage() {
@@ -140,7 +191,7 @@ export default async function HomePage() {
                 <h2 className="mt-3 font-serif text-3xl font-semibold text-brand-ink sm:text-4xl">
                   Latest Articles
                 </h2>
-                <p className="mt-2 text-brand-muted">The 6 newest decor ideas, buying guides and styling tips.</p>
+                <p className="mt-2 text-brand-muted">Window price guides, buying advice and maintenance tips.</p>
               </div>
               <Link href="/articles" className="btn-ghost">
                 View all articles
@@ -161,10 +212,14 @@ export default async function HomePage() {
       <section className="bg-brand-bg py-20">
         <div className="mx-auto max-w-content px-5">
           <Reveal className="mb-12 text-center">
-            <span className="eyebrow justify-center">What We Supply</span>
+            <span className="eyebrow justify-center">What We Make &amp; Install</span>
             <h2 className="mt-3 font-serif text-3xl font-semibold text-brand-ink sm:text-4xl">
-              Everything for a Finished Interior
+              Aluminium Windows, Doors &amp; Glass Systems
             </h2>
+            <p className="mx-auto mt-3 max-w-2xl text-brand-muted">
+              Supplied and installed in clear, tinted, reflective, frosted and double-glazed glass, with
+              white, grey, black, bronze or wood-grain aluminium frames.
+            </p>
           </Reveal>
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {CATEGORIES.map((c, i) => (
@@ -176,6 +231,47 @@ export default async function HomePage() {
               </Reveal>
             ))}
           </div>
+          <div className="mt-10 flex flex-wrap justify-center gap-3">
+            <Link href="/shop" className="btn-primary">
+              See windows, doors &amp; prices
+            </Link>
+            <Link href="/estimator" className="btn-ghost">
+              Estimate your window cost
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Sectors */}
+      <section className="bg-brand-deep py-20 text-white">
+        <div className="mx-auto max-w-content px-5">
+          <Reveal className="mb-12 text-center">
+            <span className="eyebrow justify-center">Where We Work</span>
+            <h2 className="mt-3 font-serif text-3xl font-semibold sm:text-4xl">
+              Windows for Homes, Offices, Shops &amp; Churches
+            </h2>
+            <p className="mx-auto mt-3 max-w-2xl text-white/75">
+              Wherever a building needs windows, doors or glass, we measure, fabricate and install.
+            </p>
+          </Reveal>
+          <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {SECTORS.map((sec, i) => {
+              const Icon = sec.icon;
+              return (
+                <li key={sec.title}>
+                  <Reveal delay={(i % 3) * 90} className="flex h-full items-start gap-4 border border-white/10 bg-white/5 p-6">
+                    <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-brand-gold text-brand-ink">
+                      <Icon size={22} aria-hidden="true" />
+                    </span>
+                    <span>
+                      <span className="block font-serif text-lg font-semibold">{sec.title}</span>
+                      <span className="mt-1 block text-sm leading-relaxed text-white/70">{sec.text}</span>
+                    </span>
+                  </Reveal>
+                </li>
+              );
+            })}
+          </ul>
         </div>
       </section>
 
@@ -211,7 +307,7 @@ export default async function HomePage() {
           <Reveal className="mb-12 text-center">
             <span className="eyebrow justify-center">How It Works</span>
             <h2 className="mt-3 font-serif text-3xl font-semibold text-brand-ink sm:text-4xl">
-              From quote to finished room
+              From measurement to installed windows
             </h2>
           </Reveal>
           <div className="grid gap-7 sm:grid-cols-2 lg:grid-cols-4">
@@ -239,27 +335,26 @@ export default async function HomePage() {
       {/* SEO intro copy */}
       <section className="bg-brand-bg py-24">
         <Reveal className="mx-auto max-w-3xl px-5 text-center">
-          <span className="eyebrow justify-center">Why Nasuru Windows</span>
+          <span className="eyebrow justify-center">Why {settings.business_name}</span>
           <h2 className="mt-4 font-serif text-3xl font-semibold leading-tight text-brand-ink sm:text-4xl">
-            Your Interior Deco Supply Partner
+            Aluminium Windows and Glass Company in {settings.city || 'Lagos'}
           </h2>
           <p className="mt-5 text-lg leading-relaxed text-brand-muted">
-            {settings.business_name} supplies quality curtains, wallpapers, wall panels, flooring,
-            lighting and decor accessories for homes, offices, hotels and showrooms. From a single
-            room refresh to a full fit-out, we deliver beautiful, durable interior finishes at
-            competitive prices, backed by expert advice and reliable service.
+            {settings.business_name} fabricates and installs aluminium windows, doors and glass for
+            homes, offices, shops, churches, schools and hotels. We make aluminium casement windows
+            (with or without burglary proof), aluminium sliding windows with mosquito nets, projected
+            windows, fixed picture windows, aluminium and frameless glass doors, shop fronts, office
+            glass partitions, curtain wall and spider glass facades.
           </p>
           <p className="mt-5 text-lg leading-relaxed text-brand-muted">
-            We stock the finishes Lagos homeowners, interior designers and contractors ask for most:
-            PVC and UV marble sheets, acrylic marble boards, marble stickers and self-adhesive marble
-            wallpaper, WPC fluted wall panels, PU stone panels, acoustic panels, SPC and vinyl
-            flooring, curtains, blinds and wallpapers. Visit our {settings.city || 'Mushin'},{' '}
-            {settings.state || 'Lagos'} store to see colours and textures in person, or send us your
-            wall size for a quick quantity count and delivery quote.
+            Choose from clear, tinted, reflective, blue, frosted, tempered, laminated and double-glazed
+            glass in white, grey, black, bronze or wood-grain aluminium (aluminum) frames. Whether you
+            are building a new bungalow, replacing old louvres, fitting out an office or glazing a
+            church, send us your window sizes or plan and we will measure, quote and install across{' '}
+            {settings.state || 'Lagos'} and the rest of Nigeria.
           </p>
           <p className="mt-5 text-lg leading-relaxed text-brand-muted">
-            Planning a budget? Our 2026 price guides list current Lagos prices and show how much you
-            need for a typical wall:{' '}
+            Planning a budget? Our window price guides explain current costs in Nigeria, including{' '}
             {PRICE_GUIDES.map((g, i) => (
               <span key={g.slug}>
                 <Link href={`/articles/${g.slug}`} className="font-semibold text-brand-primary hover:underline">
@@ -300,11 +395,18 @@ export default async function HomePage() {
         />
         <Reveal className="relative mx-auto max-w-2xl px-5">
           <span className="eyebrow justify-center">Get Started</span>
-          <h2 className="mt-4 font-serif text-3xl font-semibold sm:text-4xl">Ready to transform your space?</h2>
-          <p className="mt-3 text-white/80">Get a free quote on premium interior decor supplies today.</p>
-          <Link href="/about" className="btn-gold mt-8 px-9 py-3.5">
-            Contact Us
-          </Link>
+          <h2 className="mt-4 font-serif text-3xl font-semibold sm:text-4xl">Ready for new windows?</h2>
+          <p className="mt-3 text-white/80">
+            Send us your window and door sizes for a free, no-obligation quote, or estimate the cost yourself in seconds.
+          </p>
+          <div className="mt-8 flex flex-wrap justify-center gap-3">
+            <Link href="/about" className="btn-gold px-9 py-3.5">
+              Get a Free Quote
+            </Link>
+            <Link href="/estimator" className="btn-outline px-9 py-3.5">
+              Use the Window Estimator
+            </Link>
+          </div>
         </Reveal>
       </section>
     </>

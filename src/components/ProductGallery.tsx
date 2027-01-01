@@ -100,7 +100,7 @@ export default function ProductGallery({ images, productName }: {
       ) : (
         <div className="flex aspect-[4/3] items-center justify-center rounded-2xl bg-gradient-to-br from-brand-bg to-white px-8 text-center">
           <p className="max-w-xs text-sm leading-relaxed text-brand-muted">
-            Product photos are being prepared. Contact our team for current finishes and availability.
+            Product photos are being prepared. Ask our team for photos of recent installations, frame colours and glass options.
           </p>
         </div>
       )}

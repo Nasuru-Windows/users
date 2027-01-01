@@ -4,18 +4,24 @@ import { GOOGLE_PROFILE, OPENING_HOURS } from '@/lib/google';
 import GoogleRating from '@/components/GoogleRating';
 
 /**
- * Showroom address, hours, contact links and an embedded Google map pinned to the
- * Google Business Profile: the local signals (NAP + map) search engines look for on a
- * store's homepage. The iframe is lazy so it costs nothing until the visitor scrolls near it.
+ * Workshop/showroom address, hours, contact links and an embedded Google map: the local
+ * signals (NAP + map) search engines look for on a business homepage. The map points at the
+ * Google Business Profile when one is set, otherwise at the admin-set address (and
+ * coordinates, if given). The iframe is lazy so it costs nothing until the visitor scrolls near it.
  */
 export default function Showroom({ settings }: { settings: SiteSettings }) {
   const address = formatAddress(settings);
-  if (!address) return null;
+  // A street address is needed for a useful map and "visit us" block; city alone is not enough.
+  if (!settings.address?.trim()) return null;
 
-  const query = encodeURIComponent(GOOGLE_PROFILE.mapsQuery);
-  const ll = `${GOOGLE_PROFILE.lat},${GOOGLE_PROFILE.lng}`;
+  const query = encodeURIComponent(GOOGLE_PROFILE?.mapsQuery || `${settings.business_name}, ${address}`);
+  const lat = GOOGLE_PROFILE?.lat ?? settings.lat;
+  const lng = GOOGLE_PROFILE?.lng ?? settings.lng;
+  const ll = lat != null && lng != null ? `&ll=${lat},${lng}` : '';
+  const directionsUrl =
+    GOOGLE_PROFILE?.mapsUrl || `https://www.google.com/maps/search/?api=1&query=${query}`;
   const whatsapp = settings.whatsapp?.replace(/\D/g, '');
-  const area = [settings.city, settings.state].filter(Boolean).join(', ');
+  const area = [settings.city, settings.state].filter((v, i, a) => v && a.indexOf(v) === i).join(', ');
 
   return (
     <section className="bg-white py-20">
@@ -23,19 +29,19 @@ export default function Showroom({ settings }: { settings: SiteSettings }) {
         <div>
           <span className="eyebrow">Visit Us</span>
           <h2 className="mt-3 font-serif text-3xl font-semibold text-brand-ink sm:text-4xl">
-            Our Showroom in {area || 'Lagos'}
+            Our Aluminium Workshop in {area || 'Lagos'}
           </h2>
           <GoogleRating className="mt-3" />
           <p className="mt-4 leading-relaxed text-brand-muted">
-            Wall panels, marble sheets and stone finishes look different under real light, so come and
-            see them before you buy. At our showroom you can compare UV marble sheet patterns side by
-            side, feel the texture of PU stone and fluted panels, and match curtain and wallpaper
-            colours to your paint or furniture samples.
+            Frame colours and glass tints look different in real daylight, so come and see them
+            before you decide. Compare white, grey, black and wood-grain aluminium profiles, hold
+            clear, tinted, reflective and frosted glass up to the light, and try casement, sliding
+            and projected window handles and locks for yourself.
           </p>
           <p className="mt-4 leading-relaxed text-brand-muted">
-            Bring your wall measurements or a few photos of the room and our team will count the
-            panels you need, price the job and book delivery to your home or site. We supply and
-            install, so one visit covers materials, fixing and finishing.
+            Bring your building plan or the sizes of your window and door openings and we will
+            price the job on the spot. For new buildings and replacements we also come to site to
+            measure, so every window is fabricated to fit and installed by our own team.
           </p>
           <dl className="mt-6 space-y-3 text-brand-ink">
             <div>
@@ -51,14 +57,14 @@ export default function Showroom({ settings }: { settings: SiteSettings }) {
                 <dt className="text-xs font-bold uppercase tracking-wider2 text-brand-muted">Phone</dt>
                 <dd className="mt-1">
                   <a href={`tel:${settings.phone}`} className="font-semibold text-brand-primary hover:underline">
-                    Call the showroom on {settings.phone}
+                    Call us on {settings.phone}
                   </a>
                 </dd>
               </div>
             )}
           </dl>
           <div className="mt-7 flex flex-wrap gap-3">
-            <a href={GOOGLE_PROFILE.mapsUrl} target="_blank" rel="noopener noreferrer" className="btn-primary">
+            <a href={directionsUrl} target="_blank" rel="noopener noreferrer" className="btn-primary">
               Get directions on Google Maps
             </a>
             {whatsapp && (
@@ -68,7 +74,7 @@ export default function Showroom({ settings }: { settings: SiteSettings }) {
                 rel="noopener noreferrer"
                 className="btn-ghost"
               >
-                Send us your wall size on WhatsApp
+                Send us your window sizes on WhatsApp
               </a>
             )}
           </div>
@@ -76,7 +82,7 @@ export default function Showroom({ settings }: { settings: SiteSettings }) {
         <div className="relative aspect-[4/3] w-full overflow-hidden border border-brand-ink/8 bg-brand-bg shadow-card">
           <iframe
             title={`Map showing ${settings.business_name} at ${address}`}
-            src={`https://www.google.com/maps?q=${query}&ll=${ll}&z=17&output=embed`}
+            src={`https://www.google.com/maps?q=${query}${ll}&z=16&output=embed`}
             className="absolute inset-0 h-full w-full"
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
