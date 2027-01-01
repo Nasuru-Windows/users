@@ -10,7 +10,7 @@ interface Review {
 }
 
 /**
- * Lightweight testimonial slider — one review at a time, auto-advancing.
+ * Lightweight testimonial slider: one review at a time, auto-advancing.
  * Built to preserve the site's perfect Lighthouse scores: no third-party
  * library, a single composited transform for motion, prefers-reduced-motion
  * honoured, and every review kept in the DOM so search engines still read them.

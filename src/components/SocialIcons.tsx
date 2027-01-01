@@ -4,8 +4,8 @@ import type { SiteSettings } from '@/lib/types';
 /**
  * Branded social links, built only from the channels the admin has filled in
  * (site_settings.whatsapp / facebook_url / instagram_url / youtube_url /
- * tiktok_url). Pure inline SVG in each brand's real colour — no dependency, no
- * image request, no client JS — so it adds nothing to load time and keeps the
+ * tiktok_url). Pure inline SVG in each brand's real colour: no dependency, no
+ * image request, no client JS, so it adds nothing to load time and keeps the
  * perfect Lighthouse score. Icon paths are from Simple Icons (CC0).
  */
 

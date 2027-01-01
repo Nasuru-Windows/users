@@ -8,12 +8,12 @@ import { DEFAULT_OG_IMAGE, breadcrumbJsonLd, faqJsonLd } from '@/lib/seo';
 export const revalidate = 60;
 
 export const metadata: Metadata = {
-  title: 'Window Cost Estimator — Casement, Sliding & Aluminium Windows',
+  title: 'Window Cost Estimator | Casement, Sliding & Aluminium Windows',
   description:
     'Free window cost estimator for Nigeria: pick a window type, enter the size and quantity, and get an instant price estimate for casement, sliding, aluminium and security windows.',
   alternates: { canonical: '/estimator' },
   openGraph: {
-    title: 'Window Cost Estimator — Price Your Windows in Nigeria',
+    title: 'Window Cost Estimator | Price Your Windows in Nigeria',
     description: 'Estimate the cost of casement, sliding, aluminium and security windows by size and quantity.',
     url: '/estimator',
     images: [DEFAULT_OG_IMAGE],
@@ -31,7 +31,7 @@ const faqs = [
   },
   {
     q: 'Can I estimate different window types together?',
-    a: 'Yes. Add a separate line for each type — for example casement windows for bedrooms and sliding windows for the kitchen — and the estimator totals them all.',
+    a: 'Yes. Add a separate line for each type, for example casement windows for bedrooms and sliding windows for the kitchen, and the estimator totals them all.',
   },
   {
     q: 'Do you supply and install windows across Nigeria?',
@@ -60,7 +60,7 @@ export default async function EstimatorPage() {
           </h1>
           <p className="mt-4 max-w-2xl text-white/80">
             Estimate the cost of your windows in seconds. Choose the window type, enter the size and how many you
-            need, and we will total the price — then send it to us for a firm quote.
+            need, and we will total the price, then send it to us for a firm quote.
           </p>
         </div>
       </section>
@@ -78,9 +78,9 @@ export default async function EstimatorPage() {
             (width × height) and by the number of windows, then adds up all the lines.
           </p>
           <ul>
-            <li><strong>Pick the type</strong> — each type fills in a typical 2026 supply rate you can adjust.</li>
-            <li><strong>Enter the size</strong> — in metres or feet; the estimator converts for you.</li>
-            <li><strong>Set the quantity</strong> — how many of that window you need.</li>
+            <li><strong>Pick the type</strong>: each type fills in a typical 2026 supply rate you can adjust.</li>
+            <li><strong>Enter the size</strong>: in metres or feet; the estimator converts for you.</li>
+            <li><strong>Set the quantity</strong>: how many of that window you need.</li>
           </ul>
           <p>
             The figure is a supply-only guide. For an exact price, read our{' '}

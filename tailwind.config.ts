@@ -3,7 +3,7 @@ import type { Config } from 'tailwindcss';
 const config: Config = {
   content: ['./src/**/*.{ts,tsx}'],
   theme: {
-    // Square design — every rounded-* utility resolves to 0.
+    // Square design: every rounded-* utility resolves to 0.
     borderRadius: {
       none: '0',
       sm: '0',

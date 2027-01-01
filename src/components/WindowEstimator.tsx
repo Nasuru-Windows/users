@@ -92,7 +92,7 @@ export default function WindowEstimator({ whatsapp }: { whatsapp?: string }) {
         .filter((r) => r.subtotal > 0)
         .map((r, i) => {
           const name = findWindowType(r.typeId).name;
-          return `${i + 1}. ${name} — ${r.qty} × (${r.width}${unit} x ${r.height}${unit}) @ ${naira(r.rate)}/m² = ${naira(r.subtotal)}`;
+          return `${i + 1}. ${name}: ${r.qty} × (${r.width}${unit} x ${r.height}${unit}) @ ${naira(r.rate)}/m² = ${naira(r.subtotal)}`;
         }),
       '',
       `Total windows: ${totalWindows}`,
@@ -129,7 +129,7 @@ export default function WindowEstimator({ whatsapp }: { whatsapp?: string }) {
         </fieldset>
       </div>
       <p className="mt-1 text-sm leading-relaxed text-brand-muted">
-        Add a line for each window type. Rates are 2026 guide prices per square metre (supply only) — adjust them to your quote.
+        Add a line for each window type. Rates are 2026 guide prices per square metre (supply only). Adjust them to your quote.
       </p>
 
       <div className="mt-5 space-y-4">

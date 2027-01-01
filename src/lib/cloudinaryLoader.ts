@@ -1,4 +1,4 @@
-// Custom next/image loader — offloads resizing/format to Cloudinary's CDN
+// Custom next/image loader: offloads resizing/format to Cloudinary's CDN
 // (f_auto = AVIF/WebP, q_auto = perceptual quality, w_<width> = responsive).
 // This keeps optimization off Vercel's image pipeline and on Cloudinary's edge,
 // while still letting next/image emit srcset + a preload for priority images.
