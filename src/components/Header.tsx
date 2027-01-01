@@ -68,7 +68,7 @@ export default function Header({ settings }: { settings: SiteSettings }) {
               }`}
             >
               {firstPart}
-              {secondPart && <span className="text-brand-gold"> {secondPart}</span>}
+              {secondPart && <span className={solid ? 'text-brand-gold-deep' : 'text-brand-gold'}> {secondPart}</span>}
             </span>
           )}
         </Link>

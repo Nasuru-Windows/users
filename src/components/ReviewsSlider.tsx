@@ -71,7 +71,7 @@ export default function ReviewsSlider({ reviews }: { reviews: Review[] }) {
               aria-hidden={i !== index}
             >
               <figure className="flex min-h-[220px] flex-col border border-brand-ink/8 bg-white p-7 text-center shadow-soft sm:min-h-[200px]">
-                <span className="mx-auto flex text-[#B8860B]" aria-hidden="true">
+                <span className="mx-auto flex text-brand-gold" aria-hidden="true">
                   {Array.from({ length: 5 }, (_, s) => (
                     <Star key={s} size={16} fill="currentColor" strokeWidth={1.5} />
                   ))}

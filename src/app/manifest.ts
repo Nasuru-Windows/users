@@ -8,8 +8,8 @@ export default function manifest(): MetadataRoute.Manifest {
       'Aluminium windows, glass doors, curtain wall and glass, supplied and installed across Nigeria.',
     start_url: '/',
     display: 'standalone',
-    background_color: '#f3f6fa',
-    theme_color: '#2F5D8C',
+    background_color: '#FAF6F2',
+    theme_color: '#8B0E14',
     icons: [],
   };
 }
